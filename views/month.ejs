@@ -1,0 +1,67 @@
+<%- include('partials/head', { title: up.period }) %>
+<%- include('partials/btabs') %>
+<%
+  var fmt = function (n) { return n === null || n === undefined ? '' : Number(n).toLocaleString(lang === 'he' ? 'he-IL' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var dfmt = function (d) { return d ? new Date(d).toLocaleDateString('he-IL', { timeZone: 'UTC' }) : ''; };
+  var missing = txns.filter(function (x) { return !x.category_id; }).length;
+%>
+<h2><%= t('month.title', { month: t('months.' + monthKey), year: up.period.slice(0, 4) }) %></h2>
+<p class="muted" dir="auto"><%= up.filename %><% if (up.sheet_name) { %> (<%= up.sheet_name %>)<% } %></p>
+<% if (flash === 'saved') { %><p class="notice"><%= t('month.saved') %></p><% } %>
+<% if (flash === 'uploaded') { %><p class="notice"><%= t('month.uploaded') %></p><% } %>
+<% if (missing) { %><p class="error"><%= t('month.needsReview', { count: missing }) %></p><% } %>
+
+<form method="post" action="/months/<%= up.id %>">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="table-wrap">
+  <table class="txns">
+    <thead><tr><th><%= t('report.col.date') %></th><th><%= t('report.col.description') %></th><th><%= t('report.col.amount') %></th><th><%= t('report.col.balance') %></th><th><%= t('month.category') %></th></tr></thead>
+    <tbody>
+    <% txns.forEach(function (x) { %>
+      <tr class="<%= x.category_id ? '' : 'missing' %>">
+        <td><%= dfmt(x.txn_date) %></td>
+        <td dir="auto"><%= x.description %></td>
+        <td class="num <%= Number(x.amount) < 0 ? 'neg' : 'pos' %>" dir="ltr"><%= fmt(x.amount) %></td>
+        <td class="num" dir="ltr"><%= fmt(x.balance) %></td>
+        <td>
+          <select name="cat_<%= x.id %>">
+            <option value=""><%= t('month.unclassified') %></option>
+            <% ['income','expense','project','transfer'].forEach(function (k) { %>
+              <optgroup label="<%= t('kinds.' + k) %>">
+              <% cats.filter(function (c) { return c.kind === k; }).forEach(function (c) { %>
+                <option value="<%= c.id %>" <%= x.category_id === c.id ? 'selected' : '' %>><%= c.name %></option>
+              <% }) %>
+              </optgroup>
+            <% }) %>
+          </select>
+          <% if (x.classified_by) { %><small class="muted"><%= t('month.by.' + x.classified_by) %></small><% } %>
+        </td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+  </div>
+  <p><button class="primary"><%= t('month.save') %></button></p>
+</form>
+
+<section class="card">
+  <h2><%= t('month.summary') %></h2>
+  <% var inc = 0, exp = 0; %>
+  <table class="summary">
+    <% [['income', ['income']], ['expenses', ['expense','project']]].forEach(function (sec) { %>
+      <tr><th colspan="2"><%= t('report.' + sec[0]) %></th></tr>
+      <% cats.filter(function (c) { return sec[1].indexOf(c.kind) !== -1 && totals[c.id]; }).forEach(function (c) {
+           if (sec[0] === 'income') inc += totals[c.id]; else exp += totals[c.id]; %>
+        <tr><td><%= c.name %></td><td class="num" dir="ltr"><%= fmt(totals[c.id]) %></td></tr>
+      <% }) %>
+      <tr class="total"><td><%= sec[0] === 'income' ? t('report.totalIncome') : t('report.totalExpenses') %></td><td class="num" dir="ltr"><%= fmt(sec[0] === 'income' ? inc : exp) %></td></tr>
+    <% }) %>
+    <tr class="total"><td><%= t('report.totalProfit') %></td><td class="num" dir="ltr"><%= fmt(inc + exp) %></td></tr>
+  </table>
+</section>
+
+<form method="post" action="/months/<%= up.id %>/delete" data-confirm="<%= t('common.confirmDelete') %>">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <button class="danger"><%= t('month.deleteMonth') %></button>
+</form>
+<%- include('partials/foot') %>

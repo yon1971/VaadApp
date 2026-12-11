@@ -1,0 +1,45 @@
+<%- include('partials/head', { title: t('categories.title') }) %>
+<%- include('partials/btabs') %>
+<% if (flash === 'saved') { %><p class="notice"><%= t('categories.saved') %></p><% } %>
+<p class="muted"><%= t('categories.intro') %></p>
+<form method="get" class="row">
+  <label><%= t('categories.year') %>
+    <select name="year" class="autosubmit">
+      <% for (var y = Math.max.apply(null, years) + 1; y >= Math.min.apply(null, years) - 1; y--) { %><option <%= y === year ? 'selected' : '' %>><%= y %></option><% } %>
+    </select>
+  </label>
+  <noscript><button><%= t('common.save') %></button></noscript>
+</form>
+<form method="post" action="/buildings/<%= building.id %>/categories">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <input type="hidden" name="year" value="<%= year %>">
+  <div class="table-wrap">
+  <table class="cats">
+    <thead><tr><th><%= t('categories.sort') %></th><th><%= t('categories.name') %></th><th><%= t('categories.kind') %></th><th><%= t('categories.note') %></th><th><%= t('categories.budget', { year: year }) %></th><th><%= t('categories.proposed', { year: year + 1 }) %></th><th><%= t('categories.keywords') %></th><th><%= t('categories.delete') %></th></tr></thead>
+    <tbody>
+    <% cats.forEach(function (c) { %>
+      <tr>
+        <td><input name="sort_<%= c.id %>" value="<%= c.sort %>" size="3" inputmode="numeric"></td>
+        <td><input name="name_<%= c.id %>" value="<%= c.name %>"></td>
+        <td><select name="kind_<%= c.id %>"><% kinds.forEach(function (k) { %><option value="<%= k %>" <%= c.kind === k ? 'selected' : '' %>><%= t('kinds.' + k) %></option><% }) %></select></td>
+        <td><input name="note_<%= c.id %>" value="<%= c.note_ref || '' %>" size="2" inputmode="numeric"></td>
+        <td><input name="budget_<%= c.id %>" value="<%= budget[c.id] !== undefined ? budget[c.id] : '' %>" size="8" inputmode="decimal" dir="ltr"></td>
+        <td><input name="proposed_<%= c.id %>" value="<%= proposed[c.id] !== undefined ? proposed[c.id] : '' %>" size="8" inputmode="decimal" dir="ltr"></td>
+        <td><input name="keywords_<%= c.id %>" value="<%= c.keywords %>"></td>
+        <td><input type="checkbox" name="delete_<%= c.id %>"></td>
+      </tr>
+    <% }) %>
+    <tr class="new">
+      <td></td>
+      <td><input name="new_name" placeholder="<%= t('categories.add') %>"></td>
+      <td><select name="new_kind"><% kinds.forEach(function (k) { %><option value="<%= k %>" <%= k === 'expense' ? 'selected' : '' %>><%= t('kinds.' + k) %></option><% }) %></select></td>
+      <td></td><td></td><td></td>
+      <td><input name="new_keywords"></td><td></td>
+    </tr>
+    </tbody>
+  </table>
+  </div>
+  <label class="check"><input type="checkbox" name="reclassify" checked> <%= t('categories.reclassify') %></label>
+  <button class="primary"><%= t('common.save') %></button>
+</form>
+<%- include('partials/foot') %>

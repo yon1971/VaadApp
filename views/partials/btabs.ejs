@@ -1,0 +1,7 @@
+<h1><%= building.name %></h1>
+<% if (building.address) { %><p class="muted"><%= building.address %></p><% } %>
+<nav class="tabs">
+  <a href="/buildings/<%= building.id %>" class="<%= tab === 'months' ? 'active' : '' %>"><%= t('tabs.months') %></a>
+  <a href="/buildings/<%= building.id %>/report" class="<%= tab === 'report' ? 'active' : '' %>"><%= t('tabs.report') %></a>
+  <a href="/buildings/<%= building.id %>/categories" class="<%= tab === 'categories' ? 'active' : '' %>"><%= t('tabs.categories') %></a>
+</nav>

@@ -1,0 +1,85 @@
+<%- include('partials/head', { title: t('report.title', { year: year }) }) %>
+<%- include('partials/btabs') %>
+<%
+  var fmt = function (n) { return n === null || n === undefined || n === 0 ? '' : Math.round(n).toLocaleString(lang === 'he' ? 'he-IL' : 'en-US'); };
+  var pct = function (n) { return n === null || n === undefined || !isFinite(n) ? '' : Math.round(n * 100) + '%'; };
+  var lastM = data.lastMonth;
+  var miss = Object.keys(data.unclassified).map(function (m) { return t('months.' + monthKeys[m - 1]); });
+%>
+<div class="row between">
+  <form method="get" class="row">
+    <label><%= t('categories.year') %>
+      <select name="year" class="autosubmit"><% years.forEach(function (y) { %><option <%= y === year ? 'selected' : '' %>><%= y %></option><% }) %></select>
+    </label>
+  </form>
+  <a class="button primary" href="/buildings/<%= building.id %>/report.xlsx?year=<%= year %>"><%= t('report.export') %></a>
+</div>
+<% if (flash === 'saved') { %><p class="notice"><%= t('report.saved') %></p><% } %>
+<% if (!data.months.length) { %><p class="muted"><%= t('report.noMonths') %></p><% } %>
+<% if (miss.length) { %><p class="error"><%= t('report.unclassifiedWarn', { months: miss.join(', ') }) %></p><% } %>
+
+<h2 class="center"><%= t('report.vaad') %> - <%= building.name %><br>
+  <small><%= lastM ? t('report.subtitle', { from: t('months.jan'), to: t('months.' + monthKeys[lastM - 1]), year: year }) : t('report.subtitleEmpty', { year: year }) %> <%= t('report.andBudget', { year: year + 1 }) %></small></h2>
+
+<div class="table-wrap">
+<table class="report">
+  <thead><tr>
+    <th></th><th><%= t('report.note') %></th><th><%= t('report.budgetYear', { year: year }) %></th>
+    <% monthKeys.forEach(function (k) { %><th><%= t('monthsShort.' + k) %></th><% }) %>
+    <th><%= lastM ? t('report.ytd', { to: t('monthsShort.' + monthKeys[lastM - 1]), year: year }) : t('report.ytdEmpty') %></th>
+    <th><%= t('report.usage') %></th><th><%= t('report.proposed', { year: year + 1 }) %></th><th><%= t('report.change') %></th>
+  </tr></thead>
+  <tbody>
+  <%
+    var line = function (l, cls) { %>
+      <tr class="<%= cls || '' %>">
+        <td><%= l.cat ? l.cat.name : l.label %></td>
+        <td><%= l.cat && l.cat.note_ref ? '(' + l.cat.note_ref + ')' : '' %></td>
+        <td class="num"><%= fmt(l.budget) %></td>
+        <% for (var m = 1; m <= 12; m++) { %><td class="num"><%= fmt(l.vals[m]) %></td><% } %>
+        <td class="num strong"><%= fmt(l.total) %></td>
+        <td class="num"><%= pct(l.usage) %></td>
+        <td class="num"><%= fmt(l.proposed) %></td>
+        <td class="num"><%= pct(l.change) %></td>
+      </tr>
+  <% };
+    var head = function (label) { %><tr class="section"><td colspan="19"><%= label %></td></tr><% };
+  %>
+  <% head(t('report.currentIncome')); s.income.forEach(function (l) { line(l); }); %>
+  <% line(Object.assign({ label: t('report.totalCurrentIncome') }, s.incomeTotal), 'total'); %>
+  <% head(t('report.currentExpenses')); s.expense.forEach(function (l) { line(l); }); %>
+  <% head(t('report.projects')); s.project.forEach(function (l) { line(l); }); %>
+  <% line(Object.assign({ label: t('report.totalExpenses') }, s.expenseTotal), 'total'); %>
+  <% line(Object.assign({ label: t('report.profitCurrent') }, s.profit), 'total grand'); %>
+  </tbody>
+</table>
+</div>
+
+<section class="card" id="extras">
+  <h2><%= t('report.extras') %></h2>
+  <% if (data.lastBalance !== null) { %><p class="muted"><%= t('report.lastBalance', { amount: fmt(data.lastBalance) }) %></p><% } %>
+  <form method="post" action="/buildings/<%= building.id %>/report">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <input type="hidden" name="year" value="<%= year %>">
+    <div class="two-col">
+    <% [['opening', t('report.openingBalances', { date: '1.1.' + String(year).slice(2) })], ['closing', t('report.closingBalances', { date: '' })]].forEach(function (b) {
+         var lines = (data.extras[b[0]] || []).concat([{ label: '', amount: '' }]); %>
+      <fieldset>
+        <legend><%= b[1] %></legend>
+        <% lines.forEach(function (l) { %>
+          <div class="row compact">
+            <input name="<%= b[0] %>_label" value="<%= l.label %>" placeholder="<%= t('report.line') %>">
+            <input name="<%= b[0] %>_amount" value="<%= l.amount %>" placeholder="<%= t('report.amount') %>" size="10" inputmode="decimal" dir="ltr">
+          </div>
+        <% }) %>
+        <small class="muted"><%= t('report.addLine') %></small>
+      </fieldset>
+    <% }) %>
+    </div>
+    <label><%= t('report.investment') %><input name="investment_result" value="<%= data.extras.investment_result === null ? '' : data.extras.investment_result %>" inputmode="decimal" dir="ltr" size="10"></label>
+    <label><%= t('report.notes') %><textarea name="notes" rows="8"><%= data.extras.notes %></textarea></label>
+    <small class="muted"><%= t('report.notesHint') %></small>
+    <p><button class="primary"><%= t('common.save') %></button></p>
+  </form>
+</section>
+<%- include('partials/foot') %>

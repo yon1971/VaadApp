@@ -1,15 +1,19 @@
 <%- include('partials/head', { title: building.name }) %>
-<h1><%= building.name %></h1>
-<% if (building.address) { %><p class="muted"><%= t('building.address') %>: <%= building.address %></p><% } %>
 <% if (user.role !== 'admin') { %><p><%= t('home.greeting', { name: user.name }) %></p><% } %>
+<%- include('partials/btabs') %>
+
+<% if (flash === 'imported') { %>
+  <p class="notice"><%= t('building.importedMsg', { months: imported }) %><% if (skipped) { %><br><%= t('building.skippedMsg', { sheets: skipped }) %><% } %></p>
+<% } else if (flash === 'deleted') { %><p class="notice"><%= t('building.deletedMsg') %></p><% } %>
 
 <section class="card">
   <h2><%= t('upload.title') %></h2>
+  <p class="muted"><%= t('building.uploadHint') %></p>
   <% if (error) { %><p class="error"><%= t('upload.errors.' + error) %></p><% } %>
   <form method="post" action="/buildings/<%= building.id %>/uploads" enctype="multipart/form-data" class="row">
     <input type="hidden" name="_csrf" value="<%= csrf %>">
-    <label><%= t('building.period') %><input type="month" name="period" required value="<%= new Date().toISOString().slice(0, 7) %>"></label>
     <label><%= t('upload.choose') %><input type="file" name="file" accept=".xlsx" required></label>
+    <label><%= t('building.periodAuto') %><input type="month" name="period"></label>
     <button class="primary"><%= t('upload.submit') %></button>
   </form>
 </section>
@@ -20,16 +24,16 @@
     <p class="muted"><%= t('building.noUploads') %></p>
   <% } else { %>
     <table>
-      <thead><tr><th><%= t('building.period') %></th><th><%= t('building.file') %></th><th><%= t('building.rows') %></th><th><%= t('building.uploadedBy') %></th><th><%= t('building.uploadedAt') %></th><th></th></tr></thead>
+      <thead><tr><th><%= t('building.period') %></th><th><%= t('building.txns') %></th><th><%= t('building.file') %></th><th><%= t('building.uploadedBy') %></th><th><%= t('building.uploadedAt') %></th><th></th></tr></thead>
       <tbody>
       <% uploads.forEach(function (u) { %>
         <tr>
-          <td><%= u.period %></td>
-          <td dir="auto"><%= u.filename %></td>
-          <td><%= u.row_count %></td>
+          <td><a href="/months/<%= u.id %>"><%= t('months.' + ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'][Number(u.period.slice(5,7)) - 1]) %> <%= u.period.slice(0,4) %></a></td>
+          <td><%= u.txn_count %><% if (u.unclassified) { %> · <span class="warn"><%= u.unclassified %> <%= t('building.unclassified') %></span><% } %></td>
+          <td dir="auto"><%= u.filename %><% if (u.sheet_name) { %> (<%= u.sheet_name %>)<% } %></td>
           <td><%= u.uploader || t('common.none') %></td>
           <td><%= new Date(u.created_at).toLocaleDateString(lang === 'he' ? 'he-IL' : 'en-GB') %></td>
-          <td><a href="/uploads/<%= u.id %>"><%= t('building.view') %></a> · <a href="/uploads/<%= u.id %>/export.xlsx"><%= t('upload.export') %></a></td>
+          <td><a href="/months/<%= u.id %>"><%= t('building.open') %></a></td>
         </tr>
       <% }) %>
       </tbody>

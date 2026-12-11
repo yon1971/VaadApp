@@ -1,9 +1,34 @@
 {
-  "app": { "name": "VaadApp", "tagline": "Building committee finances" },
-  "nav": { "home": "Home", "admin": "Admin", "profile": "Profile", "logout": "Log out", "language": "Language" },
-  "lang": { "he": "עברית", "en": "English" },
-  "gender": { "label": "Gender", "male": "Male", "female": "Female", "none": "Prefer not to say" },
-  "common": { "save": "Save", "cancel": "Cancel", "delete": "Delete", "create": "Create", "back": "Back", "confirmDelete": "Delete this? This cannot be undone.", "none": "—" },
+  "app": {
+    "name": "VaadApp",
+    "tagline": "Building committee finances"
+  },
+  "nav": {
+    "home": "Home",
+    "admin": "Admin",
+    "profile": "Profile",
+    "logout": "Log out",
+    "language": "Language"
+  },
+  "lang": {
+    "he": "עברית",
+    "en": "English"
+  },
+  "gender": {
+    "label": "Gender",
+    "male": "Male",
+    "female": "Female",
+    "none": "Prefer not to say"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "create": "Create",
+    "back": "Back",
+    "confirmDelete": "Delete this? This cannot be undone.",
+    "none": "—"
+  },
   "auth": {
     "loginTitle": "Log in",
     "welcomeBack": "Welcome back",
@@ -58,7 +83,16 @@
     "uploadedBy": "Uploaded by",
     "uploadedAt": "Uploaded",
     "view": "View",
-    "address": "Address"
+    "address": "Address",
+    "uploadHint": "Upload one month's bank file, or a whole workbook with a tab per month. Uploading a month again replaces it.",
+    "periodAuto": "Month (optional, detected automatically)",
+    "classified": "classified",
+    "unclassified": "unclassified",
+    "txns": "Transactions",
+    "importedMsg": "Months loaded: {months}",
+    "skippedMsg": "Tabs skipped (duplicate month or no dates): {sheets}",
+    "deletedMsg": "Month deleted.",
+    "open": "Open"
   },
   "upload": {
     "title": "Upload a monthly bank file",
@@ -85,7 +119,10 @@
     "building": "Building",
     "noBuilding": "No building",
     "role": "Role",
-    "roles": { "admin": "Admin", "user": "Resident" },
+    "roles": {
+      "admin": "Admin",
+      "user": "Resident"
+    },
     "userCount": "Users",
     "lastPeriod": "Last month uploaded",
     "open": "Open",
@@ -117,5 +154,131 @@
     "resetSubject": "VaadApp password reset",
     "resetText": "Hello {name},\n\nTo reset your VaadApp password, open this link:\n{link}\n\nOr enter this code: {code}\n\nThe link and code are valid for {minutes} minutes. If you didn't ask for this, you can ignore this email.",
     "resetHtml": "<p>Hello {name},</p><p>To reset your VaadApp password, <a href=\"{link}\">click here</a>.</p><p>Or enter this code: <b style=\"font-size:20px\">{code}</b></p><p>The link and code are valid for {minutes} minutes. If you didn't ask for this, you can ignore this email.</p>"
+  },
+  "months": {
+    "jan": "January",
+    "feb": "February",
+    "mar": "March",
+    "apr": "April",
+    "may": "May",
+    "jun": "June",
+    "jul": "July",
+    "aug": "August",
+    "sep": "September",
+    "oct": "October",
+    "nov": "November",
+    "dec": "December"
+  },
+  "monthsShort": {
+    "jan": "Jan",
+    "feb": "Feb",
+    "mar": "Mar",
+    "apr": "Apr",
+    "may": "May",
+    "jun": "Jun",
+    "jul": "Jul",
+    "aug": "Aug",
+    "sep": "Sep",
+    "oct": "Oct",
+    "nov": "Nov",
+    "dec": "Dec"
+  },
+  "kinds": {
+    "income": "Income",
+    "expense": "Running expenses",
+    "project": "Projects",
+    "transfer": "Not in report (deposits/transfers)"
+  },
+  "tabs": {
+    "months": "Months",
+    "report": "Cumulative report",
+    "categories": "Categories & budget"
+  },
+  "month": {
+    "title": "Transactions {month} {year}",
+    "category": "Category",
+    "unclassified": "— unclassified —",
+    "save": "Save classification",
+    "saved": "Saved. The cumulative report is updated.",
+    "uploaded": "File received and classified automatically. Please review the highlighted rows.",
+    "summary": "Month summary",
+    "by": {
+      "history": "from earlier months",
+      "rule": "by keyword",
+      "sheet": "from the file",
+      "manual": "manual"
+    },
+    "needsReview": "{count} unclassified rows",
+    "deleteMonth": "Delete month"
+  },
+  "categories": {
+    "title": "Categories & budget",
+    "intro": "Every bank transaction belongs to a category. Keywords (comma separated) drive the automatic classification; a description that was classified before gets the same category.",
+    "name": "Category",
+    "kind": "Type",
+    "sort": "Order",
+    "note": "Note",
+    "keywords": "Keywords",
+    "budget": "Budget {year}",
+    "proposed": "Proposed {year}",
+    "delete": "Delete",
+    "add": "New category",
+    "reclassify": "Re-classify unclassified transactions",
+    "saved": "Saved.",
+    "year": "Year"
+  },
+  "report": {
+    "dir": "ltr",
+    "sheetName": "Cumulative report",
+    "bankTitle": "Current account",
+    "vaad": "Building committee",
+    "subtitle": "Report {from} - {to} {year}",
+    "subtitleEmpty": "Report {year}",
+    "andBudget": "and budget {year}",
+    "note": "Note",
+    "budgetYear": "Budget {year}",
+    "ytd": "Jan-{to} {year}",
+    "ytdEmpty": "Year to date",
+    "usage": "Used %",
+    "proposed": "Proposed budget {year}",
+    "change": "Yearly change %",
+    "currentIncome": "Current income",
+    "totalCurrentIncome": "Total current income",
+    "currentExpenses": "Running expenses",
+    "projects": "Projects",
+    "totalExpenses": "Total expenses",
+    "profitCurrent": "Total profit / loss from operations",
+    "income": "Income",
+    "expenses": "Expenses",
+    "totalIncome": "Total income",
+    "totalProfit": "Total profit",
+    "unclassified": "Unclassified",
+    "total": "Total",
+    "openingBalances": "Opening bank balances {date}",
+    "closingBalances": "Closing bank balances {date}",
+    "profitCurrentShort": "Profit / loss from operations",
+    "profitInvestment": "Profit / loss from investments",
+    "notes": "Notes",
+    "col": {
+      "date": "Date",
+      "valueDate": "Value date",
+      "description": "Description",
+      "amount": "Credit/Debit ₪",
+      "balance": "Balance ₪",
+      "reference": "Reference",
+      "category": "Category"
+    },
+    "title": "Cumulative report {year}",
+    "export": "Export to Excel",
+    "noMonths": "No months uploaded for this year yet.",
+    "unclassifiedWarn": "Some transactions are unclassified in: {months}. They are left out of the report.",
+    "extras": "Balances and notes",
+    "line": "Line",
+    "amount": "Amount",
+    "addLine": "Add a line in the empty row",
+    "investment": "Profit / loss from investments",
+    "notesHint": "One note per paragraph (blank line between). Numbering follows the order and matches the categories' Note column.",
+    "lastBalance": "Last bank balance: {amount}",
+    "saved": "Saved."
   }
 }
