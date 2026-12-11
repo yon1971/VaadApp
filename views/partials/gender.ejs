@@ -1,0 +1,6 @@
+<fieldset class="gender">
+  <legend><%= t('gender.label') %></legend>
+  <% ['male','female','none'].forEach(function (g) { %>
+    <label><input type="radio" name="gender" value="<%= g %>" <%= (selected || 'none') === g ? 'checked' : '' %>> <%= t('gender.' + g) %></label>
+  <% }) %>
+</fieldset>

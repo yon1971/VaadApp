@@ -1,0 +1,17 @@
+<%- include('partials/head', { title: t('auth.forgotTitle') }) %>
+<section class="card narrow">
+  <h1><%= t('auth.forgotTitle') %></h1>
+  <% if (sent) { %>
+    <p class="notice"><%= t('auth.resetSent', { email: email }) %></p>
+    <p><a href="/reset?email=<%= encodeURIComponent(email) %>"><%= t('auth.haveCode') %></a></p>
+  <% } else { %>
+    <p><%= t('auth.forgotIntro') %></p>
+    <form method="post" action="/forgot">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label><%= t('auth.email') %><input type="email" name="email" required autocomplete="email" dir="ltr"></label>
+      <button class="primary"><%= t('auth.sendReset') %></button>
+    </form>
+  <% } %>
+  <p><a href="/login"><%= t('common.back') %></a></p>
+</section>
+<%- include('partials/foot') %>

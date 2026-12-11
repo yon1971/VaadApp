@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>" dir="<%= dir %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= typeof title !== 'undefined' ? title + ' · ' : '' %><%= t('app.name') %></title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><%= t('app.name') %></a>
+  <nav>
+    <% if (user) { %>
+      <% if (user.role === 'admin') { %><a href="/admin"><%= t('nav.admin') %></a><% } %>
+      <% if (user.building_id) { %><a href="/buildings/<%= user.building_id %>"><%= user.building_name %></a><% } %>
+      <a href="/profile"><%= t('nav.profile') %></a>
+      <form method="post" action="/logout" class="inline">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <button class="link"><%= t('nav.logout') %></button>
+      </form>
+    <% } %>
+    <span class="lang-switch" aria-label="<%= t('nav.language') %>">
+      <% languages.forEach(function (l) { %>
+        <a href="?lang=<%= l %>" class="<%= l === lang ? 'active' : '' %>" lang="<%= l %>"><%= t('lang.' + l) %></a>
+      <% }) %>
+    </span>
+  </nav>
+</header>
+<main>

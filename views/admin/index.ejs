@@ -1,0 +1,93 @@
+<%- include('../partials/head', { title: t('admin.title') }) %>
+<h1><%= t('admin.title') %></h1>
+<p><%= t('home.greeting', { name: user.name }) %></p>
+<% if (error) { %><p class="error"><%= t('admin.errors.' + error) %></p><% } %>
+<% if (notice) { %><p class="notice"><%= t('admin.notices.' + notice) %></p><% } %>
+
+<section class="card">
+  <h2><%= t('admin.buildings') %></h2>
+  <% if (buildings.length) { %>
+  <table>
+    <thead><tr><th><%= t('admin.buildingName') %></th><th><%= t('building.address') %></th><th><%= t('admin.userCount') %></th><th><%= t('admin.lastPeriod') %></th><th></th></tr></thead>
+    <tbody>
+    <% buildings.forEach(function (b) { %>
+      <tr>
+        <td><a href="/buildings/<%= b.id %>"><%= b.name %></a></td>
+        <td><%= b.address || t('common.none') %></td>
+        <td><%= b.user_count %></td>
+        <td><%= b.last_period || t('common.none') %></td>
+        <td>
+          <a href="/buildings/<%= b.id %>"><%= t('admin.open') %></a>
+          <form method="post" action="/admin/buildings/<%= b.id %>/delete" class="inline" data-confirm="<%= t('common.confirmDelete') %>">
+            <input type="hidden" name="_csrf" value="<%= csrf %>"><button class="link danger"><%= t('common.delete') %></button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+  <% } %>
+  <h3><%= t('admin.newBuilding') %></h3>
+  <form method="post" action="/admin/buildings" class="row">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label><%= t('admin.buildingName') %><input name="name" required></label>
+    <label><%= t('building.address') %><input name="address"></label>
+    <button class="primary"><%= t('common.create') %></button>
+  </form>
+</section>
+
+<section class="card">
+  <h2><%= t('admin.users') %></h2>
+  <table>
+    <thead><tr><th><%= t('auth.name') %></th><th><%= t('auth.email') %></th><th><%= t('gender.label') %></th><th><%= t('admin.building') %> / <%= t('admin.role') %></th><th></th></tr></thead>
+    <tbody>
+    <% users.forEach(function (u) { %>
+      <tr>
+        <td><%= u.name %></td>
+        <td dir="ltr"><%= u.email %></td>
+        <td><%= t('gender.' + u.gender) %></td>
+        <td>
+          <form method="post" action="/admin/users/<%= u.id %>" class="row compact">
+            <input type="hidden" name="_csrf" value="<%= csrf %>">
+            <select name="building_id">
+              <option value=""><%= t('admin.noBuilding') %></option>
+              <% buildings.forEach(function (b) { %><option value="<%= b.id %>" <%= u.building_id === b.id ? 'selected' : '' %>><%= b.name %></option><% }) %>
+            </select>
+            <select name="role">
+              <% ['user','admin'].forEach(function (r) { %><option value="<%= r %>" <%= u.role === r ? 'selected' : '' %>><%= t('admin.roles.' + r) %></option><% }) %>
+            </select>
+            <button><%= t('admin.update') %></button>
+          </form>
+        </td>
+        <td>
+          <% if (u.id !== user.id) { %>
+          <form method="post" action="/admin/users/<%= u.id %>/delete" class="inline" data-confirm="<%= t('common.confirmDelete') %>">
+            <input type="hidden" name="_csrf" value="<%= csrf %>"><button class="link danger"><%= t('common.delete') %></button>
+          </form>
+          <% } %>
+        </td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+
+  <h3><%= t('admin.newUser') %></h3>
+  <form method="post" action="/admin/users" class="grid">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label><%= t('auth.name') %><input name="name" required></label>
+    <label><%= t('auth.email') %><input type="email" name="email" required dir="ltr"></label>
+    <label><%= t('admin.initialPassword') %><input type="text" name="password" minlength="8" required autocomplete="off" dir="ltr"></label>
+    <label><%= t('admin.building') %>
+      <select name="building_id">
+        <option value=""><%= t('admin.noBuilding') %></option>
+        <% buildings.forEach(function (b) { %><option value="<%= b.id %>"><%= b.name %></option><% }) %>
+      </select>
+    </label>
+    <label><%= t('admin.role') %>
+      <select name="role"><option value="user"><%= t('admin.roles.user') %></option><option value="admin"><%= t('admin.roles.admin') %></option></select>
+    </label>
+    <%- include('../partials/gender', { selected: 'none' }) %>
+    <button class="primary"><%= t('common.create') %></button>
+  </form>
+</section>
+<%- include('../partials/foot') %>

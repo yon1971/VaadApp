@@ -1,0 +1,17 @@
+<%- include('partials/head', { title: t('auth.signupTitle') }) %>
+<section class="card narrow">
+  <h1><%= t('auth.signupTitle') %></h1>
+  <% if (error) { %><p class="error"><%= error %></p><% } %>
+  <form method="post" action="/signup">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label><%= t('auth.name') %><input name="name" value="<%= form.name || '' %>" required autocomplete="name"></label>
+    <label><%= t('auth.email') %><input type="email" name="email" value="<%= form.email || '' %>" required autocomplete="email" dir="ltr"></label>
+    <%- include('partials/gender', { selected: form.gender }) %>
+    <label><%= t('auth.password') %><input type="password" name="password" minlength="8" required autocomplete="new-password"></label>
+    <label><%= t('auth.password2') %><input type="password" name="password2" minlength="8" required autocomplete="new-password"></label>
+    <label class="check"><input type="checkbox" name="remember"> <%= t('auth.remember') %></label>
+    <button class="primary"><%= t('auth.signup') %></button>
+  </form>
+  <p><%= t('auth.haveAccount') %> <a href="/login"><%= t('auth.login') %></a></p>
+</section>
+<%- include('partials/foot') %>

@@ -1,0 +1,23 @@
+<%- include('partials/head', { title: up.building_name + ' ' + up.period }) %>
+<p><a href="/buildings/<%= up.building_id %>"><%= t('common.back') %></a></p>
+<h1><%= t('upload.result') %>: <%= up.building_name %>, <%= up.period %></h1>
+<p class="muted" dir="auto"><%= up.filename %></p>
+<div class="actions">
+  <a class="button primary" href="/uploads/<%= up.id %>/export.xlsx"><%= t('upload.export') %></a>
+  <form method="post" action="/uploads/<%= up.id %>/delete" class="inline" data-confirm="<%= t('common.confirmDelete') %>">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <button class="danger"><%= t('common.delete') %></button>
+  </form>
+</div>
+<p class="notice"><%= t('upload.draftNote') %></p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><% result.headers.forEach(function (h) { %><th dir="auto"><%= h %></th><% }) %></tr></thead>
+    <tbody>
+    <% result.rows.forEach(function (r) { %>
+      <tr><% r.forEach(function (c) { %><td dir="auto" class="<%= typeof c === 'number' ? 'num' : '' %>"><%= c === null ? '' : (typeof c === 'number' ? c.toLocaleString(lang === 'he' ? 'he-IL' : 'en-US') : c) %></td><% }) %></tr>
+    <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('partials/foot') %>

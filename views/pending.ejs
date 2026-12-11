@@ -1,0 +1,7 @@
+<%- include('partials/head', { title: t('home.pendingTitle') }) %>
+<section class="card narrow">
+  <h1><%= t('home.greeting', { name: user.name }) %></h1>
+  <h2><%= t('home.pendingTitle') %></h2>
+  <p><%= t('home.pendingText') %></p>
+</section>
+<%- include('partials/foot') %>

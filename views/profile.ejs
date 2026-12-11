@@ -1,0 +1,24 @@
+<%- include('partials/head', { title: t('profile.title') }) %>
+<section class="card narrow">
+  <h1><%= t('profile.title') %></h1>
+  <% if (query.saved) { %><p class="notice"><%= t('profile.saved') %></p><% } %>
+  <% if (error) { %><p class="error"><%= error %></p><% } %>
+  <form method="post" action="/profile">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label><%= t('auth.name') %><input name="name" value="<%= user.name %>" required></label>
+    <label><%= t('auth.email') %><input value="<%= user.email %>" disabled dir="ltr"></label>
+    <%- include('partials/gender', { selected: user.gender }) %>
+    <label><%= t('profile.language') %>
+      <select name="lang">
+        <% languages.forEach(function (l) { %><option value="<%= l %>" <%= user.lang === l ? 'selected' : '' %>><%= t('lang.' + l) %></option><% }) %>
+      </select>
+    </label>
+    <fieldset>
+      <legend><%= t('profile.changePassword') %></legend>
+      <label><%= t('profile.currentPassword') %><input type="password" name="currentPassword" autocomplete="current-password"></label>
+      <label><%= t('auth.newPassword') %><input type="password" name="password" minlength="8" autocomplete="new-password"></label>
+    </fieldset>
+    <button class="primary"><%= t('common.save') %></button>
+  </form>
+</section>
+<%- include('partials/foot') %>

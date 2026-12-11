@@ -1,0 +1,121 @@
+{
+  "app": { "name": "VaadApp", "tagline": "Building committee finances" },
+  "nav": { "home": "Home", "admin": "Admin", "profile": "Profile", "logout": "Log out", "language": "Language" },
+  "lang": { "he": "עברית", "en": "English" },
+  "gender": { "label": "Gender", "male": "Male", "female": "Female", "none": "Prefer not to say" },
+  "common": { "save": "Save", "cancel": "Cancel", "delete": "Delete", "create": "Create", "back": "Back", "confirmDelete": "Delete this? This cannot be undone.", "none": "—" },
+  "auth": {
+    "loginTitle": "Log in",
+    "welcomeBack": "Welcome back",
+    "email": "Email",
+    "password": "Password",
+    "password2": "Confirm password",
+    "name": "Full name",
+    "remember": "Remember me on this device",
+    "login": "Log in",
+    "signup": "Sign up",
+    "signupTitle": "Create an account",
+    "forgot": "Forgot password?",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "invalidCredentials": "Wrong email or password.",
+    "nameRequired": "Please enter your name.",
+    "invalidEmail": "Please enter a valid email address.",
+    "passwordTooShort": "Password must be at least 8 characters.",
+    "passwordMismatch": "The passwords don't match.",
+    "emailTaken": "An account with this email already exists.",
+    "forgotTitle": "Reset your password",
+    "forgotIntro": "Enter your email and we'll send you a reset link and a 6-digit code.",
+    "sendReset": "Send reset link",
+    "resetSent": "If an account exists for {email}, a reset email is on its way. It is valid for 30 minutes.",
+    "haveCode": "I have a code",
+    "resetTitle": "Choose a new password",
+    "code": "6-digit code",
+    "newPassword": "New password",
+    "setPassword": "Set password",
+    "resetInvalid": "This reset link or code is invalid or has expired.",
+    "passwordResetDone": "Your password was changed. You can log in now."
+  },
+  "home": {
+    "greeting": "Hello, {name}",
+    "pendingTitle": "Waiting for access",
+    "pendingText": "Your account isn't linked to a building yet. The administrator will assign you to your building."
+  },
+  "profile": {
+    "title": "Your profile",
+    "language": "Preferred language",
+    "changePassword": "Change password (optional)",
+    "currentPassword": "Current password",
+    "saved": "Your changes were saved.",
+    "wrongCurrentPassword": "The current password is wrong."
+  },
+  "building": {
+    "monthlyFiles": "Monthly bank files",
+    "noUploads": "No files uploaded yet.",
+    "period": "Month",
+    "file": "File",
+    "rows": "Rows",
+    "uploadedBy": "Uploaded by",
+    "uploadedAt": "Uploaded",
+    "view": "View",
+    "address": "Address"
+  },
+  "upload": {
+    "title": "Upload a monthly bank file",
+    "choose": "Bank Excel file (.xlsx)",
+    "submit": "Upload and process",
+    "result": "Monthly result",
+    "export": "Export to Excel",
+    "draftNote": "This is a preview of the file's rows. The final monthly summary layout will be added once the sample files are reviewed.",
+    "errors": {
+      "period": "Please choose the month.",
+      "file": "Please choose an .xlsx file.",
+      "parse": "The file couldn't be read. Make sure it's an Excel (.xlsx) file with a header row.",
+      "tooBig": "The file is too large (10 MB max)."
+    }
+  },
+  "admin": {
+    "title": "Administration",
+    "buildings": "Buildings",
+    "newBuilding": "New building",
+    "buildingName": "Building name",
+    "users": "Users",
+    "newUser": "New user",
+    "initialPassword": "Initial password",
+    "building": "Building",
+    "noBuilding": "No building",
+    "role": "Role",
+    "roles": { "admin": "Admin", "user": "Resident" },
+    "userCount": "Users",
+    "lastPeriod": "Last month uploaded",
+    "open": "Open",
+    "update": "Update",
+    "errors": {
+      "buildingName": "Please enter a building name.",
+      "userFields": "Please fill in a name and a valid email.",
+      "passwordTooShort": "Password must be at least 8 characters.",
+      "emailTaken": "An account with this email already exists.",
+      "selfDemote": "You can't remove your own admin role.",
+      "selfDelete": "You can't delete your own account."
+    },
+    "notices": {
+      "buildingCreated": "Building created.",
+      "buildingDeleted": "Building deleted.",
+      "userCreated": "User created.",
+      "userUpdated": "User updated.",
+      "userDeleted": "User deleted."
+    }
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "forbidden": "You don't have access to this page.",
+    "notFound": "Page not found.",
+    "server": "A server error occurred. Please try again.",
+    "csrf": "Your session expired. Please go back, refresh the page and try again."
+  },
+  "email": {
+    "resetSubject": "VaadApp password reset",
+    "resetText": "Hello {name},\n\nTo reset your VaadApp password, open this link:\n{link}\n\nOr enter this code: {code}\n\nThe link and code are valid for {minutes} minutes. If you didn't ask for this, you can ignore this email.",
+    "resetHtml": "<p>Hello {name},</p><p>To reset your VaadApp password, <a href=\"{link}\">click here</a>.</p><p>Or enter this code: <b style=\"font-size:20px\">{code}</b></p><p>The link and code are valid for {minutes} minutes. If you didn't ask for this, you can ignore this email.</p>"
+  }
+}
